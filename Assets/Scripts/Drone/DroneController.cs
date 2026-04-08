@@ -85,6 +85,22 @@ namespace OpenDroneSimulator
         [SerializeField] private float maxYawRate   = 180f;
 
         // ─────────────────────────────────────────────────────────────────────
+        // Public initialization API (used by DroneBuilder)
+        // ─────────────────────────────────────────────────────────────────────
+
+        /// <summary>
+        /// Assigns the four motor references programmatically.
+        /// Call this before the first FixedUpdate (e.g. immediately after AddComponent).
+        /// </summary>
+        public void SetMotors(DroneMotor fl, DroneMotor fr, DroneMotor bl, DroneMotor br)
+        {
+            motorFL = fl;
+            motorFR = fr;
+            motorBL = bl;
+            motorBR = br;
+        }
+
+        // ─────────────────────────────────────────────────────────────────────
         // Runtime state
         // ─────────────────────────────────────────────────────────────────────
 

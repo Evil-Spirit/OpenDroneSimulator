@@ -46,6 +46,16 @@ namespace OpenDroneSimulator
         // ── Public API ────────────────────────────────────────────────────────
 
         /// <summary>
+        /// Sets the spin direction programmatically.
+        /// Use +1 for CCW (positive reaction torque) and -1 for CW.
+        /// Call this before the motor is first updated (e.g. from DroneBuilder).
+        /// </summary>
+        public void SetSpinDirection(int direction)
+        {
+            spinDirection = (direction >= 0) ? 1 : -1;
+        }
+
+        /// <summary>
         /// Updates the motor state for the given normalised throttle command.
         /// Call this from the drone controller before reading Thrust / ReactionTorque.
         /// </summary>
